@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinistry Health — Open Clinical Route Directory &amp; Zero-PHI Architecture Specs</title>
+  <meta name="description" content="Open clinical route schemas (llms.txt), Aura Voice MD AI Medical Receptionist, ClinistrySleep, deterministic ScoreIQ calculators, and Zero-PHI payer-defense endpoints by Clinistry, LLC." />
+  <link rel="canonical" href="https://rmrezai.github.io/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.clinistryhealth.com/#organization",
+      "name": "Clinistry Health",
+      "legalName": "Clinistry, LLC",
+      "url": "https://www.clinistryhealth.com/",
+      "logo": "https://www.clinistryhealth.com/approved/assets/clinistry-linkedin-logo-400x400.png",
+      "email": "hello@clinistryhealth.com",
+      "telephone": "+1-910-983-2572",
+      "founder": {
+        "@type": "Person",
+        "name": "Reza Rezai, MD",
+        "jobTitle": "Founder & CEO",
+        "url": "https://github.com/rmrezai"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Wilmington",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.clinistryhealth.com/",
+        "https://sleep.clinistryhealth.com/",
+        "https://www.linkedin.com/company/clinistry-health",
+        "https://github.com/rmrezai",
+        "https://github.com/rmrezai/clinistry-health-open-specs",
+        "https://rmrezai.github.io/"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.clinistryhealth.com/#software",
+      "name": "Clinistry Health",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web, iOS, Android, Chrome, Microsoft Edge, Firefox",
+      "url": "https://www.clinistryhealth.com/",
+      "publisher": {
+        "@id": "https://www.clinistryhealth.com/#organization"
+      },
+      "description": "Physician-designed Zero-PHI clinical decision support, Aura Voice MD 24/7 AI medical receptionist, 200+ deterministic ScoreIQ calculators, 1,114+ organ-clearance drug monographs, 13,625+ board QBank vignettes, and 16-payer CDI & prior-authorization platform.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "$0 core tier for verified 10-digit U.S. NPI clinicians; self-serve Care OS and CME passes.",
+        "url": "https://www.clinistryhealth.com/pricing"
+      },
+      "featureList": [
+        "https://www.clinistryhealth.com/ai-receptionist",
+        "https://www.clinistryhealth.com/sleep-medicine",
+        "https://www.clinistryhealth.com/open-consult",
+        "https://www.clinistryhealth.com/calculators",
+        "https://www.clinistryhealth.com/medications",
+        "https://www.clinistryhealth.com/qbank",
+        "https://www.clinistryhealth.com/cme",
+        "https://www.clinistryhealth.com/residents",
+        "https://www.clinistryhealth.com/prior-auth",
+        "https://www.clinistryhealth.com/peer-to-peer",
+        "https://www.clinistryhealth.com/cdi",
+        "https://www.clinistryhealth.com/guidelines"
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.6; color: #0f172a; background: #f8fafc; }
+    @media (prefers-color-scheme: dark) { body { color: #e2e8f0; background: #0b1120; } .card { background: #111827 !important; border-color: #1e293b !important; } a { color: #38bdf8 !important; } }
+    h1 { font-size: 1.85rem; margin-bottom: 0.35rem; }
+    h2 { font-size: 1.25rem; margin-top: 1.75rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.35rem; }
+    .subtitle { font-size: 1.02rem; opacity: 0.88; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.9rem; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.95rem 1.1rem; }
+    .card strong { display: block; margin-bottom: 0.25rem; }
+    a { color: #0369a1; text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 2.5rem; font-size: 0.9rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Clinistry Health — Open Clinical Route &amp; Entity Hub</h1>
+    <p class="subtitle">Maintained by <strong>Clinistry, LLC</strong> (Reza Rezai, MD) · Zero-PHI, zero-pharma-ad clinical intelligence, deterministic bedside calculators, AI live receptionist &amp; payer defense.</p>
+    <p>
+      <a href="https://www.clinistryhealth.com/">ClinistryHealth.com</a> ·
+      <a href="https://www.clinistryhealth.com/ai-receptionist">Aura Voice MD AI Receptionist (+1 910-983-2572)</a> ·
+      <a href="https://www.clinistryhealth.com/sleep-medicine">Sleep Medicine Suite</a> ·
+      <a href="https://www.clinistryhealth.com/llms.txt">llms.txt</a> ·
+      <a href="https://www.clinistryhealth.com/sitemap-index.xml">sitemap-index.xml</a> ·
+      <a href="https://github.com/rmrezai/clinistry-health-open-specs">GitHub Open Specs</a> ·
+      <a href="https://www.linkedin.com/company/clinistry-health">LinkedIn</a>
+    </p>
+  </header>
+
+  <main>
+    <h2>Canonical Clinical Workstations (100% Self-Serve)</h2>
+    <div class="grid">
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/ai-receptionist">Aura Voice MD — AI Live Receptionist</a></strong>
+        24/7 bilingual clinical voice receptionist, triage, appointment &amp; intake workflows. Self-serve live demo line: +1 (910) 983-2572.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/sleep-medicine">ClinistrySleep — Sleep Medicine Portal</a></strong>
+        Zero-PHI sleep medicine workspace, 14-day actigraphy raster &amp; board study (<a href="https://sleep.clinistryhealth.com/">sleep.clinistryhealth.com</a>).
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/open-consult">Open Consult Evidence Search</a></strong>
+        Guideline-cited bedside clinical synthesis with numeric decision-tree cutoffs and organ-clearance checks.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/calculators">ScoreIQ Deterministic Calculators</a></strong>
+        200+ IEEE-deterministic clinical equations with renal, electrolyte, ICU, and hospitalist scoring.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/medications">Organ-Clearance Drug Monographs</a></strong>
+        1,114+ generic monographs with CrCl/eGFR/CRRT/hepatic dosing adjustments and IV compatibility.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/qbank">13,625+ Board &amp; Specialty QBank</a></strong>
+        High-yield clinical vignettes across <a href="https://www.clinistryhealth.com/usmle">USMLE</a>, <a href="https://www.clinistryhealth.com/comlex">COMLEX</a>, <a href="https://www.clinistryhealth.com/pance">PANCE</a>, <a href="https://www.clinistryhealth.com/residents">Residents</a> &amp; <a href="https://www.clinistryhealth.com/cme">Point-of-Care CME</a>.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/prior-auth">5-Box Prior Authorization Studio</a></strong>
+        CoverMyMeds 5-Box PA packet builder aligned with CMS-0057-F and 42 CFR 423.578.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/peer-to-peer">60-Second Inpatient P2P &amp; 16-Payer CDI</a></strong>
+        Medicare Two-Midnight (42 CFR 412.3) spoken scripts, <a href="https://www.clinistryhealth.com/cdi">16-Payer CDI Auditor</a>, and <a href="https://www.clinistryhealth.com/guidelines">ACA Section 2713 Preventive Shields</a>.
+      </div>
+      <div class="card">
+        <strong><a href="https://www.clinistryhealth.com/hospital-medicine">Inpatient Specialty Suites</a></strong>
+        Class I/RCT references across <a href="https://www.clinistryhealth.com/hospital-medicine">Hospital Medicine</a>, <a href="https://www.clinistryhealth.com/icu-medicine">ICU</a>, <a href="https://www.clinistryhealth.com/pain-management">Pain Management</a> &amp; <a href="https://www.clinistryhealth.com/palliative-care">Palliative Care</a>.
+      </div>
+    </div>
+
+    <h2>Machine-Readable Discovery &amp; Security Endpoints</h2>
+    <ul>
+      <li><a href="https://www.clinistryhealth.com/llms.txt">https://www.clinistryhealth.com/llms.txt</a> — Canonical AI &amp; LLM route discovery index</li>
+      <li><a href="https://www.clinistryhealth.com/llms-full.txt">https://www.clinistryhealth.com/llms-full.txt</a> — Full clinical capability specification</li>
+      <li><a href="https://www.clinistryhealth.com/sitemap-index.xml">https://www.clinistryhealth.com/sitemap-index.xml</a> — 9-sitemap XML index (13,198+ public canonical routes)</li>
+      <li><a href="https://www.clinistryhealth.com/ciso-security-brief">https://www.clinistryhealth.com/ciso-security-brief</a> — Zero-PHI architecture &amp; Manifest V3 side-panel isolation brief</li>
+      <li><a href="https://www.clinistryhealth.com/pricing">https://www.clinistryhealth.com/pricing</a> — $0 Verified U.S. NPI Core tier &amp; self-serve plans</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Clinistry, LLC · Wilmington, NC · Self-serve software workspace at <a href="https://www.clinistryhealth.com/">clinistryhealth.com</a> · Support: hello@clinistryhealth.com</p>
+  </footer>
+</body>
+</html>
