@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinistry AI Medical Receptionist (Aura Voice MD v11) — Live Demo, ROI Calculator &amp; 1-Line Clinic Widget</title>
+  <meta name="description" content="24/7 bilingual live AI medical receptionist for outpatient, DPC, and specialty clinics. Test live in browser or call +1 (910) 983-2572. 60-second *71/*92 phone activation, 1-line web widget, 5-consent ESIGN intake, FHIR R4 referrals &amp; month-to-month HIPAA BAA." />
+  <link rel="canonical" href="https://rmrezai.github.io/ai-receptionist/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.clinistryhealth.com/ai-receptionist#software",
+      "name": "Clinistry AI Medical Receptionist (Aura Voice MD)",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web, PSTN/SIP Telephony, iOS, Android",
+      "url": "https://www.clinistryhealth.com/ai-receptionist",
+      "telephone": "+1-910-983-2572",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Clinistry Health",
+        "legalName": "Clinistry, LLC",
+        "url": "https://www.clinistryhealth.com/"
+      },
+      "description": "24/7 bilingual live AI medical receptionist for outpatient, Direct Primary Care (DPC), and specialty clinics. 60-second *71/*92 call forwarding, 1-line website widget, Google Calendar v3 sync, 5-consent ESIGN intake, §8 911/988 emergency guard, FHIR R4 referrals, and EHR SmartPhrases.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Solo & DPC Clinic (with code AURAFOUNDER20)",
+          "price": "119.20",
+          "priceCurrency": "USD",
+          "url": "https://www.clinistryhealth.com/ai-receptionist"
+        },
+        {
+          "@type": "Offer",
+          "name": "Small Group + Care Bundle",
+          "price": "249.00",
+          "priceCurrency": "USD",
+          "url": "https://www.clinistryhealth.com/ai-receptionist"
+        },
+        {
+          "@type": "Offer",
+          "name": "Multi-Provider & Sleep Lab",
+          "price": "399.00",
+          "priceCurrency": "USD",
+          "url": "https://www.clinistryhealth.com/ai-receptionist"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How fast can a medical clinic activate Clinistry AI Receptionist without IT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In 60 seconds: keep your existing clinic telephone number and dial *71 (no-answer) or *92 (busy/overflow) to forward missed calls, or paste the 1-line aura-voice-widget.js script onto any clinic website. Test 24/7 at +1 (910) 983-2572 or https://www.clinistryhealth.com/ai-receptionist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Clinistry AI Receptionist include a HIPAA BAA and emergency red-flag safety guards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dedicated live clinic phone lines operate under an executed month-to-month HIPAA Business Associate Agreement with zero audio retention and zero AI training, paired with deterministic §8 911/988 emergency interruption and a 5-consent ESIGN intake gate."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #fcfcfb;
+      --surface: #ffffff;
+      --slate: #f8fafc;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --sapphire: #005eb8;
+      --sapphire-dark: #004c96;
+      --sapphire-soft: #eff6ff;
+      --ok-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums lining-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .topbar-inner { max-width: 920px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+    .nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; }
+    .nav a { color: var(--body); text-decoration: none; font-weight: 500; }
+    .nav a:hover { color: var(--sapphire); }
+    .shell { max-width: 920px; margin: 0 auto; padding: 38px 20px 72px; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--sapphire-soft); color: var(--sapphire); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 12px; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -0.03em; }
+    .lead { max-width: 68ch; font-size: 16.5px; color: var(--body); margin: 0 0 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .btn:hover { border-color: var(--sapphire); color: var(--sapphire); }
+    .btn-primary { background: var(--sapphire); border-color: var(--sapphire); color: #ffffff; }
+    .btn-primary:hover { background: var(--sapphire-dark); border-color: var(--sapphire-dark); color: #ffffff; }
+    h2 { font-size: 21px; letter-spacing: -0.02em; margin: 34px 0 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+    .card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .card p { margin: 0; font-size: 14px; color: var(--body); max-width: 68ch; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--body); margin-bottom: 4px; }
+    input, select { width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 10px; border: 1px solid #cbd5e1; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 14px; }
+    .roi-result { padding: 13px 16px; border-radius: 12px; background: var(--ok-soft); border: 1px solid #a7f3d0; color: #064e3b; font-size: 14.5px; font-weight: 600; }
+    pre { margin: 12px 0; padding: 13px 15px; border-radius: 12px; background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55; overflow-x: auto; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { background: var(--slate); font-weight: 600; color: var(--ink); }
+    .price-tag { font-weight: 700; color: var(--sapphire); }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://www.clinistryhealth.com/ai-receptionist?utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Clinistry AI Receptionist · Aura Voice MD v11</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="https://www.clinistryhealth.com/ai-receptionist?utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Live Browser Demo</a>
+        <a href="tel:+19109832572">Call +1 (910) 983-2572</a>
+        <a href="https://github.com/rmrezai/ai-medical-receptionist">GitHub Widget SDK</a>
+        <a href="https://github.com/rmrezai/awesome-ai-receptionist-healthcare">36-Task Benchmark</a>
+        <a href="https://rmrezai.github.io/">Entity Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <span class="pill">24/7 BILINGUAL LIVE CLINICAL VOICE · ZERO-IT *71/*92 · MONTH-TO-MONTH HIPAA BAA</span>
+    <h1>One Calm AI Medical Receptionist for Your Clinic Phone &amp; Website.</h1>
+    <p class="lead">
+      <strong>Clinistry AI Receptionist (Aura Voice MD v11)</strong> answers clinic calls and website visitors 24/7 in natural English &amp; Spanish, books directly onto your clinic &amp; Google Calendar, enforces a 5-consent ESIGN + §8 <code>911</code>/<code>988</code> safety gate, stages FHIR R4 referrals, and hands off <code>.CLINISTRYAURAINTAKE</code> pre-charts into Note Writer or your EHR.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.clinistryhealth.com/ai-receptionist?utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Launch Live Browser Voice Sandbox &rarr;</a>
+      <a class="btn" href="tel:+19109832572">Call 24/7 Live Demo: +1 (910) 983-2572</a>
+      <a class="btn" href="https://github.com/rmrezai/ai-medical-receptionist">View Open Widget SDK on GitHub</a>
+    </div>
+
+    <h2>1. Clinic Missed-Call &amp; E/M Revenue Recovery Calculator</h2>
+    <div class="card">
+      <div class="field-grid">
+        <div>
+          <label for="missedCallsInput">Missed Calls / Week</label>
+          <input id="missedCallsInput" type="number" min="1" max="300" value="18" />
+        </div>
+        <div>
+          <label for="visitValueInput">Avg Net Visit Collection ($)</label>
+          <input id="visitValueInput" type="number" min="40" max="800" value="136" />
+        </div>
+        <div>
+          <label for="planTierSelect">Self-Serve Clinic Plan</label>
+          <select id="planTierSelect">
+            <option value="119.20" selected>Solo &amp; DPC ($119.20/mo w/ AURAFOUNDER20)</option>
+            <option value="249">Small Group + Care Bundle ($249/mo)</option>
+            <option value="399">Multi-Provider &amp; Sleep Lab ($399/mo)</option>
+            <option value="499">Multi-Site Specialty Group ($499/mo)</option>
+          </select>
+        </div>
+      </div>
+      <div id="roiOutput" class="roi-result" role="status" aria-live="polite">
+        Recovering ~27 booked visits/month adds $3,672/mo in retained clinic revenue — $3,553/mo net gain (30.8x ROI).
+      </div>
+    </div>
+
+    <h2>2. Generate Your 1-Line Clinic Website AI Receptionist Widget</h2>
+    <div class="card">
+      <div class="field-grid">
+        <div>
+          <label for="wClinicInput">Your Clinic Name</label>
+          <input id="wClinicInput" type="text" value="Coastal Family &amp; Sleep Medicine" />
+        </div>
+        <div>
+          <label for="wSpecSelect">Specialty</label>
+          <select id="wSpecSelect">
+            <option value="family_medicine" selected>Family Medicine / Primary Care</option>
+            <option value="dpc">Direct Primary Care (DPC)</option>
+            <option value="sleep_medicine">Sleep Medicine &amp; Pulmonary</option>
+            <option value="internal_medicine">Internal Medicine</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="multi_specialty">Multi-Specialty Group</option>
+          </select>
+        </div>
+        <div>
+          <label for="wStateInput">2-Letter State</label>
+          <input id="wStateInput" type="text" maxlength="2" value="NC" />
+        </div>
+      </div>
+      <pre id="widgetCodeBox"></pre>
+      <button type="button" id="copyWidgetBtn" class="btn btn-primary">Copy 1-Line Embed Snippet</button>
+    </div>
+
+    <h2>3. Built for Real Outpatient, DPC &amp; Specialty Workflows</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>60-Second *71 / *92 Phone Setup</h3>
+        <p>Keep your existing clinic telephone number. Forward only unanswered (<code>*71</code>) or busy/overflow (<code>*92</code>) calls; dial <code>*73</code> anytime to revert.</p>
+      </div>
+      <div class="card">
+        <h3>5-Consent ESIGN &amp; §8 Safety Gate</h3>
+        <p>Captures HIPAA NPP (<code>§164.520</code>), Telemed+E911, ROI, Auto-Fax, and No Surprises GFE (<code>§149.610</code>), with instant <code>911</code>/<code>988</code> red-flag interruption.</p>
+      </div>
+      <div class="card">
+        <h3>CPT / LCD &amp; Referral Fax → SMS</h3>
+        <p>Auto-sizes 15m (<code>99213</code>) vs. 30m (<code>99214</code>), pre-checks Medicare LCD criteria, turns inbound referral faxes into 1-tap patient booking texts, and stages FHIR R4 referrals.</p>
+      </div>
+    </div>
+
+    <h2>4. Self-Serve Month-to-Month Clinic Plans (Signed HIPAA BAA · Zero Sales Calls)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Clinic Tier</th>
+          <th>Highlights</th>
+          <th>Promo Code</th>
+          <th>Monthly Rate</th>
+          <th>Self-Serve Activation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Solo &amp; DPC Clinic</strong></td>
+          <td>24/7 bilingual voice, 1-tap SMS, GCal v3 &amp; <code>.CLINISTRYAURAINTAKE</code></td>
+          <td><code>AURAFOUNDER20</code></td>
+          <td class="price-tag">$119.20/mo</td>
+          <td><a href="https://www.clinistryhealth.com/api/checkout?tier=aura_dpc_solo&amp;promo=AURAFOUNDER20&amp;utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Start Solo / DPC &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>Small Group + Care Bundle</strong></td>
+          <td>Full 36-task front desk, CPT/LCD pre-check &amp; MA rooming &rarr; Scribe</td>
+          <td><code>SITEWIDE15</code></td>
+          <td class="price-tag">$249/mo</td>
+          <td><a href="https://www.clinistryhealth.com/api/checkout?tier=aura_group&amp;promo=SITEWIDE15&amp;utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Start Small Group &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>Multi-Provider &amp; Sleep Lab</strong></td>
+          <td>Referral fax &rarr; 1-tap SMS, HSAT/CPAP LCD ePA &amp; downtime sheet</td>
+          <td><code>AURAPILOT448</code></td>
+          <td class="price-tag">$399/mo</td>
+          <td><a href="https://www.clinistryhealth.com/api/checkout?tier=aura_multi_md&amp;promo=AURAPILOT448&amp;utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Start Multi-MD / Lab &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>Multi-Site Specialty Group</strong></td>
+          <td>2,500 min/mo, COB/WC/ePA deflection &amp; EOD reconciliation</td>
+          <td><code>AURAMULTI100</code></td>
+          <td class="price-tag">$499/mo</td>
+          <td><a href="https://www.clinistryhealth.com/api/checkout?tier=aura_specialty_sleep&amp;promo=AURAMULTI100&amp;utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">Start Multi-Site &rarr;</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      &copy; 2026 Clinistry, LLC &middot; Wilmington, NC &middot;
+      <a href="https://www.clinistryhealth.com/ai-receptionist?utm_source=github_pages&utm_medium=dofollow&utm_campaign=ai_receptionist_microsite">clinistryhealth.com/ai-receptionist</a> &middot;
+      <a href="https://www.clinistryhealth.com/">Clinistry Health Care OS</a> &middot;
+      <a href="https://www.clinistryhealth.com/sleep-medicine">ClinistrySleep</a> &middot;
+      <a href="https://github.com/rmrezai/ai-medical-receptionist">GitHub Open Widget SDK</a> &middot;
+      <a href="https://www.linkedin.com/company/clinistry-health">LinkedIn</a> &middot;
+      Written Support: hello@clinistryhealth.com
+    </footer>
+  </main>
+
+  <script src="./aura-voice-widget.js" data-business="Coastal Family &amp; Sleep Medicine" data-specialty="family_medicine" data-state="NC" data-label="Try Live AI Receptionist" defer></script>
+  <script>
+    (function () {
+      var missedEl = document.getElementById("missedCallsInput");
+      var valEl = document.getElementById("visitValueInput");
+      var planEl = document.getElementById("planTierSelect");
+      var roiOut = document.getElementById("roiOutput");
+
+      function calcRoi() {
+        var missed = Math.max(1, Number(missedEl.value || 18));
+        var val = Math.max(40, Number(valEl.value || 136));
+        var cost = Math.max(1, Number(planEl.value || 119.2));
+        var recoveredVisits = Math.round(missed * 4.33 * 0.35);
+        var gross = Math.round(recoveredVisits * val);
+        var net = Math.round(gross - cost);
+        var mult = (gross / cost).toFixed(1);
+        roiOut.textContent =
+          "Recovering ~" + recoveredVisits + " booked visits/month (35% capture) adds $" +
+          gross.toLocaleString() + "/mo in retained clinic revenue — $" +
+          net.toLocaleString() + "/mo net gain (" + mult + "x ROI).";
+      }
+      [missedEl, valEl, planEl].forEach(function (el) {
+        if (el) el.addEventListener("input", calcRoi);
+        if (el) el.addEventListener("change", calcRoi);
+      });
+      calcRoi();
+
+      var cIn = document.getElementById("wClinicInput");
+      var sIn = document.getElementById("wSpecSelect");
+      var stIn = document.getElementById("wStateInput");
+      var codeBox = document.getElementById("widgetCodeBox");
+      var copyBtn = document.getElementById("copyWidgetBtn");
+
+      function updateSnippet() {
+        var c = (cIn.value || "Medical Clinic").replace(/"/g, "&quot;");
+        var sp = sIn.value || "family_medicine";
+        var st = (stIn.value || "NC").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2) || "NC";
+        codeBox.textContent =
+          '<script src="https://rmrezai.github.io/ai-receptionist/aura-voice-widget.js"\n' +
+          '  data-business="' + c + '"\n' +
+          '  data-specialty="' + sp + '"\n' +
+          '  data-state="' + st + '"\n' +
+          '  data-label="Talk to AI Receptionist"\n' +
+          '  defer><\/script>';
+      }
+      [cIn, sIn, stIn].forEach(function (el) {
+        if (el) el.addEventListener("input", updateSnippet);
+        if (el) el.addEventListener("change", updateSnippet);
+      });
+      updateSnippet();
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeBox.textContent).then(function () {
+              copyBtn.textContent = "Copied 1-Line Snippet ✓";
+              setTimeout(function () { copyBtn.textContent = "Copy 1-Line Embed Snippet"; }, 1800);
+            }).catch(function () {});
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
